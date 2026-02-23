@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Protective Suit Risk Prediction</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; }
+        input { margin: 10px; padding: 8px; width: 200px; }
+        button { padding: 10px 20px; }
+        .result { margin-top: 20px; font-size: 20px; color: green; }
+    </style>
+</head>
+<body>
+    <h1>Protective Suit Risk Prediction</h1>
+    <form method="POST">
+        <input type="number" name="temperature" placeholder="Temperature" required><br>
+        <input type="number" name="humidity" placeholder="Humidity" required><br>
+        <input type="number" name="gas_level" placeholder="Gas Level" required><br>
+        <input type="number" name="pressure" placeholder="Pressure" required><br>
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if prediction is not none %}
+        <div class="result">
+            Predicted Risk: <strong>{{ prediction }}</strong>
+        </div>
+    {% endif %}
+</body>
+</html>
+
